@@ -4,6 +4,8 @@
 
 MCP (Model Context Protocol) server that exposes NestJS boilerplate FRDs so **GitHub Copilot** can regenerate the complete architecture from scratch in any project, following **Clean Architecture, SOLID principles, and best practices**.
 
+![mcp-vscode](https://github.com/user-attachments/assets/fc066845-38e9-468d-90b2-1969316a31bd)
+
 ## 🤔 What is MCP and why use it?
 
 **MCP (Model Context Protocol)** is a standardized way for AI assistants like **GitHub Copilot** to access external tools and data sources. Think of it as a "bridge" that allows Copilot to:
