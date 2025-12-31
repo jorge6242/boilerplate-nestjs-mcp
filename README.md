@@ -2,14 +2,14 @@
 
 🚀 **Automated NestJS boilerplate generation powered by MCP and structured FRDs**
 
-MCP (Model Context Protocol) server that exposes NestJS boilerplate FRDs so Jarvis can regenerate the complete architecture from scratch in any project, following **Clean Architecture, SOLID principles, and best practices**.
+MCP (Model Context Protocol) server that exposes NestJS boilerplate FRDs so **GitHub Copilot** can regenerate the complete architecture from scratch in any project, following **Clean Architecture, SOLID principles, and best practices**.
 
 ## 🤔 What is MCP and why use it?
 
-**MCP (Model Context Protocol)** is a standardized way for AI assistants like Claude to access external tools and data sources. Think of it as a "bridge" that allows Jarvis to:
+**MCP (Model Context Protocol)** is a standardized way for AI assistants like **GitHub Copilot** to access external tools and data sources. Think of it as a "bridge" that allows Copilot to:
 
 - 📖 **Read live documents** (your FRDs) instead of outdated copies
-- 🔧 **Access specialized tools** beyond basic file operations
+- 🔧 **Access specialized tools** beyond basic file operations  
 - 📊 **Get structured data** with validation and logging
 - 🔄 **Always stay updated** - changes to FRDs are immediately available
 
@@ -26,7 +26,7 @@ MCP (Model Context Protocol) server that exposes NestJS boilerplate FRDs so Jarv
 
 This MCP server exposes **5 carefully crafted FRDs** that define a complete NestJS boilerplate:
 
-- **FRD-00**: 🎭 **Master orchestration** - How Jarvis should execute the 4 phases
+- **FRD-00**: 🎭 **Master orchestration** - How GitHub Copilot should execute the 4 phases
 - **FRD-01**: 🏗️ **Boilerplate core** - Basic NestJS + Products CRUD + Swagger
 - **FRD-02**: 🗄️ **Database layer** - TypeORM + migrations + repository pattern
 - **FRD-03**: 🔐 **Authentication** - JWT + Passport + protected endpoints
@@ -34,24 +34,24 @@ This MCP server exposes **5 carefully crafted FRDs** that define a complete Nest
 
 ## 🔄 How does the orchestration work?
 
-When you tell Jarvis to generate a boilerplate, here's what happens:
+When you tell GitHub Copilot to generate a boilerplate, here's what happens:
 
-1. **📋 Jarvis reads FRD-00** (master orchestration) to understand the plan
+1. **📋 Copilot reads FRD-00** (master orchestration) to understand the plan
 2. **🏗️ Phase 1**: Reads FRD-01 → Creates basic NestJS + Products CRUD
 3. **🗄️ Phase 2**: Reads FRD-02 → Adds database + TypeORM + migrations
 4. **🔐 Phase 3**: Reads FRD-03 → Implements JWT auth + protected routes
 5. **🧪 Phase 4**: Reads FRD-04 → Generates unit tests for everything
 6. **📝 Final**: Generates comprehensive README with setup instructions
 
-Each phase is **automatic** - no manual intervention required. Jarvis follows the FRDs religiously and ensures each phase works before moving to the next.
+Each phase is **automatic** - no manual intervention required. GitHub Copilot follows the FRDs religiously and ensures each phase works before moving to the next.
 
 ## ✨ Complete workflow example
 
 ```bash
-# 1. You say this to Jarvis:
+# 1. You say this to GitHub Copilot:
 "folder name: my-api. Start the orchestration."
 
-# 2. Jarvis automatically:
+# 2. GitHub Copilot automatically:
 # - Reads FRD-00 to understand the plan
 # - Creates `my-api/` directory
 # - Executes Phase 1: Basic NestJS setup
@@ -75,15 +75,15 @@ The entire process takes **5-10 minutes** and results in a **production-ready** 
 ## Requirements
 
 - **Python 3.10+**
-- **Claude Desktop** installed
+- **VS Code** with **GitHub Copilot** enabled
 - **uv** (recommended) or `pip`
 
 ## Installation
 
-### 1. Clone/Copy this folder
+### 1. Clone/Copy this folder to your project
 
 ```bash
-# From any new project
+# Add this MCP server to your existing project
 git clone <your-repo> mcp-server
 cd mcp-server
 ```
@@ -110,58 +110,50 @@ python main.py
 
 You should see logs like:
 ```
-[FRD-Orchestrator] 12:34:56 | INFO | Starting MCP server FRD-Orchestrator (stdio)
+[FRD-Orchestrator] 12:34:56 | INFO | Starting MCP FRD-Orchestrator server (stdio)
 [FRD-Orchestrator] 12:34:56 | INFO | FRD Directory: /path/to/mcp-server/frd
 ```
 
-## Claude Desktop Configuration
+## VS Code + GitHub Copilot Configuration
 
-### 1. Locate the configuration file
+### 1. Create MCP configuration in your workspace
 
-**macOS:**
-```bash
-~/Library/Application Support/Claude/claude_desktop_config.json
-```
-
-**Windows:**
-```
-%APPDATA%\Claude\claude_desktop_config.json
-```
-
-**Linux:**
-```
-~/.config/Claude/claude_desktop_config.json
-```
-
-### 2. Add the MCP server
-
-Edit `claude_desktop_config.json` and add:
+Create `.vscode/mcp.json` in your project root:
 
 ```json
 {
-  "mcpServers": {
-    "frd-orchestra": {
-      "command": "python",
-      "args": ["/absolute/path/to/mcp-server/main.py"],
-      "env": {
-        "FRD_ORCH_LOG_LEVEL": "INFO"
-      }
+  "_note": "This configuration is for academic purposes. The command path depends on the execution environment and may vary based on where the UV tool is installed on different systems.",
+  "servers": {
+    "frd-orchestrator": {
+      "type": "stdio", 
+      "command": "/Users/[your-username]/.local/bin/uv",
+      "args": ["run", "main.py"]
     }
   }
 }
 ```
 
 **⚠️ Important:**
-- Use the **absolute path** to `main.py`
-- If using `uv`, change `"command": "uv"` and `"args": ["run", "main.py"]`
+- Adjust the **path to UV** according to your system
+- Use `which uv` to find your UV installation path
+- If using Python directly: `"command": "python"` and `"args": ["main.py"]`
 
-### 3. Restart Claude Desktop
+### 2. Ensure GitHub Copilot has MCP access
 
-Close and reopen Claude Desktop to load the server.
+GitHub Copilot in VS Code automatically detects MCP servers configured in `.vscode/mcp.json` when MCP support is enabled.
+
+### 3. Test the connection
+
+Open VS Code in your project and ask GitHub Copilot:
+```
+"Show me what's available in FRD-00"
+```
+
+If working correctly, you'll see logs in the terminal and Copilot will access the FRD content.
 
 ## Usage
 
-Once configured, Jarvis automatically has access to the `get_frd` tool and can read all FRDs on demand.
+Once configured, GitHub Copilot automatically has access to the `get_frd` tool and can read all FRDs on demand.
 
 ### 🎯 Simple commands to get started:
 
@@ -169,7 +161,7 @@ Once configured, Jarvis automatically has access to the `get_frd` tool and can r
 "folder name: my-awesome-api. Start the orchestration."
 ```
 
-That's it! Jarvis will:
+That's it! GitHub Copilot will:
 1. Create the folder
 2. Read all FRDs automatically 
 3. Execute all 4 phases in sequence
@@ -187,14 +179,14 @@ That's it! Jarvis will:
 
 ### 🔍 Behind the scenes:
 
-When Jarvis executes, you'll see logs like:
+When GitHub Copilot executes, you'll see logs like:
 ```
 [FRD-Orchestrator] Reading FRD from disk: /path/to/frd/FRD-01-boilerplate-core-products.md
 [FRD-Orchestrator] Tool get_frd requested with frd_id=01
 [FRD-Orchestrator] FRD read successfully: FRD-01-boilerplate-core-products.md (15,432 characters)
 ```
 
-This means Jarvis is actively reading the latest version of your FRDs and following them exactly.
+This means GitHub Copilot is actively reading the latest version of your FRDs and following them exactly.
 
 ### ⚡ What makes this powerful:
 
@@ -282,10 +274,6 @@ To modify an FRD:
 1. Edit the file in `frd/*.md`
 2. It's **not** necessary to restart the server
 3. The next time Jarvis calls `get_frd`, it will get the updated version
-
-## License
-
-MIT (or whatever you use in your project)
 
 ---
 
